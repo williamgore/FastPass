@@ -107,6 +107,8 @@ INVALIDFASTPASS = '''
 def printer(valid) :
     if valid:
         print("Valid")
+        # print fast pass
+        # send udpate message to server
     else:
         print("Invalid")
 #the two types of fastpasses need to be stored client side in case the server goes down
@@ -115,16 +117,36 @@ def printer(valid) :
 # FAST PASS REQUEST HANDLER #
 #############################
 
-def processRequest(message):
-    if message == "quit":
-            running = 0
-    else :
-        tokens = message.split()
-        message = NAME + "/" + tokens[0] + "/" + tokens[1]
-        response = send(message)
-        print(response)
+def redeemFastPass():
+    print() 
 
-# Sends messages to the server
+def requestFastPass():
+    print
+
+def processRequest(message):
+    
+    if message == "quit":
+        running = 0
+    else :
+        tokens = message.split('/')
+        if tokens[0] == "new":
+            message = NAME + "/" + tokens[0] + "/" + tokens[1]
+            response = send(message)
+            print(response)
+            processRequest(response)
+            
+        elif tokens[1] == "valid":
+            message = NAME + "/add/" + tokens[2]
+            response = send(message)
+            print(response)
+        elif tokens[1] == "invalid":
+            print(INVALIDFASTPASS)
+    
+
+########################
+# SERVER COMMUNICATION #
+########################
+
 def send(message) :
     
     serverSocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -135,16 +157,19 @@ def send(message) :
         serverSocket.sendall(message.encode('utf-8'))
         response = (serverSocket.recv(1024)).decode('utf-8')
         
+        print(response)
+        
         return response
             
     except Exception as e:
         print("Unable to connect to server...")
         print(e)
     
+
 running = 1
     
 while running:
-    message = input("\nInput your request (new/redeem) and your guestID, separated by a space:\n")
+    message = input("\nInput your request (new/redeem) and your guestID, separated by a '/':\n")
     processRequest(message)
       
 print("Exiting the program...")

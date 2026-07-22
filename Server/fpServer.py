@@ -69,7 +69,11 @@ def processRequest(request):
         if int(guest['hasFP']) < MAXFP:
             if (time.time() - int(guest['lastFP']))/60 > WAITTIME:
                 print(guest['name'] + " can recieve a fastpass")
-                response = "valid"
+                response = tokens[0] + "/valid/" + tokens[2]
+            else:
+                response = tokens[0] + "/invalid/" + tokens[2]
+        else:
+                response = tokens[0] + "/invalid/" + tokens[2]
     
     # this method is called by the client upon successful distribution of the FastPass
     elif tokens[1] == 'add':
@@ -77,10 +81,11 @@ def processRequest(request):
         
         ride = tokens[0]
         
-        GUESTS.update({'ride': ride}, Guest.guestID == int(tokens[2]))
+        GUESTS.update({'currRide': ride}, Guest.guestID == int(tokens[2]))
         
         GUESTS.update({'hasFP': (int(guest['hasFP']) + 1)}, Guest.guestID == int(tokens[2]))
         print()
+        response = "Database updated successfully"
     
     elif tokens[1] == 'redeem':
         print()
