@@ -33,7 +33,12 @@ python3 Server/fpServer.py
 
 ## Database
 
-The database is a simple document database.
+The database is a simple document database, built using the tinyDB Python library. Initialize the database before running the server by entering the following in the root directory:
+
+
+```
+python3 Server/initialiseDatabase.py
+```
 
 # Acknowledgements
 
