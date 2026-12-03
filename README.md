@@ -1,6 +1,8 @@
+# Python FastPass
+
 # Introduction
 
-This project is an, in progress, python implementation of the original Disney FastPass system. It is comprised of two parts, a client and a server. 
+This project is a, in progress, python implementation of the original Disney FastPass system. It is comprised of two parts, a client and a server. 
 
 Clients represent rides, they have a name and a service rate. This service rate represents the number of guests per hour the ride can support. Rides send requests to issue and redeem FastPasses to the FastPass server. 
 
@@ -17,15 +19,21 @@ python3 Client/fpClient.py [Ride Name] [Service Rate]
 ### Commands:
 To request or use a new FastPass in a terminal running a client, use the following command:
 ```
-[New/Redeem] [GuestID]
+[New/Redeem]/[GuestID]
 ```
 
 ## Server
 
-To start the FastPass Server, enter the following command in the root directory:
+To start the FastPass Server, enter the following commands in the root directory:
 ```
+python3 Server/initialiseDatabase.py
+
 python3 Server/fpServer.py
 ```
+
+## Database
+
+The database is a simple document database.
 
 # Acknowledgements
 

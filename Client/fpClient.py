@@ -131,6 +131,7 @@ def processRequest(message):
         tokens = message.split('/')
         if tokens[0] == "new":
             message = NAME + "/" + tokens[0] + "/" + tokens[1]
+            print("Sending " + message)
             response = send(message)
             print(response)
             processRequest(response)

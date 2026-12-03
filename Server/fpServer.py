@@ -55,8 +55,11 @@ def processRequest(request):
     tokens = request.split("/")
     
     guest = (GUESTS.search(Guest.guestID == int(tokens[2])))[0]
+    print("Guest obtained...")
+    #tokens[0] is the ride name
     #tokens[1] is our method
     if tokens[1] == 'new':
+        print("Received request for a new FastPass...")
         
         #a guest can recieve a fast pass if:
         # their current number of fastpasses is less than the maximum
@@ -88,7 +91,7 @@ def processRequest(request):
         response = "Database updated successfully"
     
     elif tokens[1] == 'redeem':
-        print()
+        print("Received request to redeem a FastPass...")
         
     return response
 
@@ -117,7 +120,7 @@ while inputs:
             print(str(portnum))
             if data:
                 message = data.decode('UTF-8')
-                response = "Bad Request\nExpecting GuestID as sole input"
+                response = "Bad Request\n"
                 
                 try:
                     response = processRequest(message)
